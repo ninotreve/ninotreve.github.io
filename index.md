@@ -3,7 +3,7 @@ layout: default
 ---
 
 Hi, I am **Yuejia (Nina) Zhang**, a final-year Ph.D. student in Computational Mathematics at **Fudan University**, Shanghai, China.
-I am fortunate to be jointly supervised by Professor [Weiguo Gao](https://math.fudan.edu.cn/fa/5a/c30607a326234/page.htm) and Professor [Yingzhou Li](https://yingzhouli.com/). I expect to graduate in September 2026 and am currently looking for a postdoc position. [[CV](attachment/cv.pdf), updated September 2026]
+I am fortunate to be jointly supervised by Professor [Weiguo Gao](https://math.fudan.edu.cn/fa/5a/c30607a326234/page.htm) and Professor [Yingzhou Li](https://yingzhouli.com/). I expect to graduate in December 2026 and am currently looking for a postdoc position. [[CV](attachment/CV_Yuejia_Zhang.pdf), updated September 2026]
 
 My research focuses on **numerical linear algebra and high-performance algorithms for quantum chemistry**, especially the development of efficient solvers for the many-body Schrödinger equation.
 I am particularly interested in coordinate descent methods, large-scale eigenvalue problems, tensor-based techniques, and scalable implementations for electronic structure computations.
@@ -63,6 +63,7 @@ In addition to my research, I serve as the **HPC administrator** of [our researc
   [[slides](attachment/slides_cdfci_beyond.pdf)]
   - Mar 9, 2026 — _Seminars of the Research Group Computational Methods in Systems and Control Theory_, Max Planck Institute for Dynamics of Complex Technical Systems Magdeburg, Germany
   - Mar 12, 2026 — _Invited Talk, Technical University of Munich_, Munich, Germany
+  - Sep 13, 2026 — _Shanghai SIAM 2026_, Shanghai, China
 
 * **CDFCI: High-Performance Parallel Software for Eigenvalue Problems in Many-Body Schrödinger Equation**
   [[slides](attachment/slides_cdfci_software.pdf)]
