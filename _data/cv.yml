@@ -1,0 +1,362 @@
+# Shared facts for the homepage and CV. Prose specific to the CV lives in cv/*.tex.
+# homepage/cv flags select entries; they do not create separate copies of facts.
+# Keep cv_number stable: research descriptions refer to publications by ID.
+person:
+  given_name: Yuejia
+  family_name: Zhang
+  name: Yuejia Zhang
+  field: Computational Mathematics
+  affiliation: Fudan University, Shanghai, China
+  email: yuejiazhang21@m.fudan.edu.cn
+  website: https://yuejiazhang.com
+  github: ninotreve
+experiences:
+- id: phd
+  kind: education
+  title: Ph.D. in Computational Mathematics
+  institution: Fudan University
+  city: Shanghai
+  country: China
+  start: '2021-09-01'
+  end: present
+  expected_degree: '2026-12-01'
+  advisors:
+  - name: Weiguo Gao
+    url: https://math.fudan.edu.cn/mathen/11/98/c34204a397720/page.htm
+  - name: Yingzhou Li
+    url: https://yingzhouli.com/
+  thesis: 'Multi-Coordinate Descent Framework for Full Configuration Interaction Eigenvalue Problems:
+    Theory, Algorithms, and Software'
+  defended: '2026-06-03'
+- id: epfl
+  kind: visit
+  title: Visiting Researcher
+  institution: EPFL
+  group: HPNALGS Group
+  group_url: https://www.epfl.ch/labs/hpnalgs/
+  city: Lausanne
+  country: Switzerland
+  start: '2023-11-01'
+  end: '2024-10-01'
+  host:
+    name: Laura Grigori
+    url: https://people.epfl.ch/laura.grigori
+- id: bsc
+  kind: education
+  title: B.Sc. in Data Science
+  institution: Fudan University
+  city: Shanghai
+  country: China
+  start: '2016-09-01'
+  end: '2021-06-01'
+  date_separator: ' - '
+  departments:
+  - years: 2016 - 2017
+    name: Department of Chemistry
+  - years: 2018 - 2021
+    name: School of Data Science
+    advisors:
+    - name: Weiguo Zheng
+      url: https://weiguozheng.github.io/
+publications:
+- id: fas
+  cv_number: 4
+  status: preprint
+  authors:
+  - Yuejia Zhang
+  title: Structure-Preserving Full Approximation Scheme for Real-Space Hartree-Fock Equations
+  year: 2026
+  links:
+  - label: preprint
+    url: https://arxiv.org/abs/2611.00880
+- id: cdfci
+  cv_number: 2
+  status: accepted
+  authors:
+  - Yuejia Zhang
+  - Zhe Wang
+  - Jianfeng Lu
+  - Yingzhou Li
+  title: 'CDFCI: High-Performance Parallel Software for Quantum Many-Body Eigenvalue Problems'
+  venue: ACM Transactions on Mathematical Software
+  year: 2026
+  links:
+  - label: preprint
+    url: https://arxiv.org/abs/2605.04483
+- id: mcdfci
+  cv_number: 1
+  status: published
+  authors:
+  - Yuejia Zhang
+  - Weiguo Gao
+  - Yingzhou Li
+  title: Parallel Multi-Coordinate Descent Methods for Full Configuration Interaction
+  venue: Journal of Chemical Theory and Computation
+  volume: 21(5)
+  pages: 2325–2337
+  year: 2025
+  links:
+  - label: preprint
+    url: https://arxiv.org/abs/2411.07565
+  - label: doi
+    url: https://doi.org/10.1021/acs.jctc.4c01530
+- id: subgraph
+  cv_number: 3
+  status: published
+  authors:
+  - Yuejia Zhang
+  - Weiguo Zheng
+  - Zhijie Zhang
+  - Peng Peng
+  - Xuecang Zhang
+  title: Hybrid Subgraph Matching Framework Powered by Sketch Tree for Distributed Systems
+  venue: Proceedings of the 38th IEEE International Conference on Data Engineering (ICDE 2022)
+  year: 2022
+  links:
+  - label: conference paper
+    url: https://ieeexplore.ieee.org/document/9835279
+  venue_short: ICDE 2022
+software:
+- name: CDFCI
+  description: >-
+    CDFCI (Coordinate Descent Full Configuration Interaction) is a C++17/OpenMP package
+    for computing ground and low-lying excited states in quantum chemistry.
+    It uses coordinate descent and adaptive compression to work with sparse wavefunctions,
+    making problems with very large configuration spaces more manageable.
+    The package brings together mCDFCI for parallel ground-state calculations,
+    xCDFCI for excited states, and optorbFCI for orbital optimization under a unified interface.
+    Python bindings make it accessible from existing quantum chemistry workflows.
+  url: https://github.com/CDFCI/CDFCI
+talks:
+- title: 'CDFCI and Beyond: Tackling Large-Scale Eigenvalue Problems in Many-Body Quantum Mechanics with
+    Coordinate Descent Methods'
+  links:
+  - label: slides
+    url: attachment/slides_cdfci_beyond.pdf
+  events:
+  - date: '2026-03-09'
+    homepage: true
+    cv: false
+    city: Magdeburg
+    country: Germany
+    name: Computational Methods in Systems and Control Theory Seminar
+    details: Max Planck Institute for Dynamics of Complex Technical Systems
+  - date: '2026-03-12'
+    homepage: true
+    cv: false
+    city: Munich
+    country: Germany
+    name: Invited talk
+    details: Technical University of Munich
+  - date: '2026-09-13'
+    homepage: true
+    cv: false
+    city: Shanghai
+    country: China
+    name: Shanghai SIAM 2026
+  cv: false
+- title: 'CDFCI: High-Performance Parallel Software for Eigenvalue Problems in the Many-Body Schrödinger
+    Equation'
+  links:
+  - label: slides
+    url: attachment/slides_cdfci_software.pdf
+  events:
+  - date: '2026-03-05'
+    homepage: true
+    cv: true
+    city: Berlin
+    country: Germany
+    name: SIAM Conference on Parallel Processing for Scientific Computing (PP26)
+    short_name: SIAM PP26
+  - date: '2026-03-18'
+    homepage: true
+    cv: true
+    city: Stuttgart
+    country: Germany
+    name: GAMM Annual Meeting 2026
+    details: 'S26: Modelling, Analysis and Simulation of Molecular Systems'
+    short_name: GAMM 2026 S26
+  cv: true
+- title: Parallel Coordinate Descent Methods for Full Configuration Interaction
+  links:
+  - label: slides
+    url: attachment/slides_mcdfci.pdf
+  - label: poster
+    url: attachment/poster_mcdfci.pdf
+  events:
+  - date: '2024-03-19'
+    homepage: true
+    cv: true
+    city: Magdeburg
+    country: Germany
+    name: GAMM Annual Meeting 2024
+    details: 'S26: Modelling, Analysis and Simulation of Molecular Systems'
+    short_name: GAMM 2024 S26
+  - date: '2024-05-15'
+    homepage: true
+    cv: true
+    city: Paris
+    country: France
+    name: SIAM Conference on Applied Linear Algebra (LA24)
+    short_name: SIAM LA24
+  - date: '2024-11-19'
+    homepage: true
+    cv: false
+    city: Beijing
+    country: China
+    name: Invited talk
+    details: Beijing Normal University
+  - date: '2024-11-20'
+    homepage: true
+    cv: false
+    city: Beijing
+    country: China
+    name: PKU Applied Math Lunch Seminar
+  - date: '2024-12-25'
+    homepage: true
+    cv: false
+    city: Kunming
+    country: China
+    name: Workshop on Scientific Computing and Machine Learning
+    details: Tianyuan Center
+  - date: '2025-05-22'
+    homepage: true
+    cv: false
+    city: Shanghai
+    country: China
+    name: Invited talk
+    details: Tongji University
+  - date: '2025-06-02'
+    homepage: true
+    cv: false
+    city: Singapore
+    name: NUS–Fudan–ZJU PhD Meeting
+  - date: '2025-07-20'
+    homepage: true
+    cv: false
+    city: Shanghai
+    country: China
+    name: Poster presentation
+    details: Fudan Summer School on Scientific Computing
+  - date: 2023-08
+    homepage: false
+    cv: true
+    city: Tokyo
+    country: Japan
+    name: ICIAM 2023
+  cv: true
+- title: Density Matrix Renormalization Group in Quantum Chemistry
+  links:
+  - label: event
+    url: https://memento.epfl.ch/event/electronic-structure-reading-group-the-density-m-2/
+  events: []
+  cv: false
+awards:
+- id: pp26
+  name: SIAM PP26 Student Travel Award
+  year: 2026
+  homepage: true
+- id: goku
+  name: Goku Tech Scholarship, Fudan University
+  year: 2025
+  homepage: false
+- id: la24
+  name: SIAM LA24 Student Travel Award
+  year: 2024
+  homepage: true
+- id: linear-solver
+  name: Second Prize — Linear Solver Optimization Competition
+  year: 2024
+  homepage: false
+- id: svd
+  name: Third Prize — Low-Rank SVD Track, Greater Bay Area Cup
+  year: 2022
+  homepage: false
+- id: tower
+  name: Tower Watson Scholarship, Fudan University
+  year: 2022
+  homepage: false
+- id: ta
+  name: Outstanding Teaching Assistant, Fudan University
+  year: 2022
+  homepage: true
+- id: pioneer
+  name: First Prize — Eigenvalue Solver Optimization, Pioneer Cup
+  year: 2021
+  homepage: false
+teaching:
+- role: Teaching Assistant
+  course: Numerical Algorithms with Case Studies I
+  code: MATH20007.01
+  institution: Fudan University
+  term: Fall 2025
+- role: Teaching Assistant
+  course: Numerical Algorithms with Case Studies I
+  code: DATA130002h
+  institution: Fudan University
+  term: Fall 2023
+- role: Teaching Assistant
+  course: Numerical Linear Algebra and Optimization
+  code: MATH130165h
+  institution: Fudan University
+  term: Spring 2022
+  award_id: ta
+service:
+- role: Student Organizer
+  name: Fudan Summer School on Scientific Computing
+  institution: Fudan University
+  term: Summer 2025
+  url: https://yingzhouli.com/others/FDUSS2025/index-rnla-en.html
+- role: Student Organizer
+  name: Applied Math PhD Seminar
+  institution: Fudan University
+  term: Spring 2023
+  url: https://amphds.yingzhouli.com/2023Spring.html
+skills:
+- name: Languages
+  items:
+  - Chinese (native)
+  - English (fluent)
+  - French (fluent)
+  homepage: true
+  cv: true
+  cv_order: 4
+- name: Programming
+  items:
+  - C/C++
+  - Python
+  - Julia
+  - MATLAB
+  - R
+  homepage: true
+  cv: true
+  cv_order: 1
+- name: HPC
+  items:
+  - OpenMP
+  - MPI
+  - CUDA
+  - Intel VTune
+  - Slurm
+  homepage: false
+  cv: true
+  cv_order: 2
+- name: Software development
+  items:
+  - CMake
+  - CTest
+  - Git
+  - continuous integration (CI)
+  homepage: false
+  cv: true
+  cv_order: 3
+- name: Tools
+  items:
+  - Linux
+  - Git
+  - Docker
+  - Slurm
+  - server administration
+  homepage: true
+  cv: false
+  cv_order: 5

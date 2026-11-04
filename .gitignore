@@ -3,3 +3,6 @@ _site
 Gemfile.lock
 *.gem
 .jekyll-cache
+.cv-build/
+.venv/
+__pycache__/

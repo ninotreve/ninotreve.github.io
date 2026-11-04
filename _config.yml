@@ -1,9 +1,17 @@
 title: Yuejia Zhang
-photo: /assets/img/photo.jpg
-photo_description: Zürich, Switzerland, Jan 2024.
-description: Yuejia Zhang's Personal Webpage
-contact_information: mailto:yuejiazhang21@m.fudan.edu.cn
-outside_research: ./other.html
+photo: /assets/img/photo-web.jpg
+photo_width: 540
+photo_height: 405
+photo_description: Zürich, Switzerland, January 2024.
+description: Yuejia Zhang — numerical analysis, scientific computing, and electronic structure algorithms.
+url: https://yuejiazhang.com
+lang: en
+outside_research: /other.html
 show_downloads: false
 google_analytics:
 theme: jekyll-theme-minimal
+exclude:
+  - cv
+  - tests
+  - script
+  - Makefile

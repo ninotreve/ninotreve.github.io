@@ -1,0 +1,9 @@
+{% assign paper = include.paper %}
+<li>
+{% for author in paper.authors %}{% if author == site.data.cv.person.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}.
+<strong>{{ paper.title | escape }}</strong>.
+{% if paper.status == "accepted" %}To appear in <em>{{ paper.venue | escape }}</em> ({{ paper.year }}).
+{% elsif paper.venue %}<em>{{ paper.venue | escape }}</em>{% if paper.volume %}, {{ paper.volume | escape }}{% endif %}{% if paper.pages %}, {{ paper.pages | escape }}{% endif %} ({{ paper.year }}).
+{% else %}({{ paper.year }}).{% endif %}
+{% for link in paper.links %}[<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>]{% unless forloop.last %} {% endunless %}{% endfor %}
+</li>

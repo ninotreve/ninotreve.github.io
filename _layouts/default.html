@@ -13,13 +13,16 @@
     {% include head-custom.html %}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="wrapper{% if page.url == "/" %} home-wrapper{% endif %}">
       <header>
         <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
 
         {% if site.photo %}
-          <img src="{{site.photo | relative_url}}" alt="Photo of Yuejia Zhang" />
-          <p> {{ site.photo_description }} </p>
+        <figure class="profile-photo">
+          <img src="{{ site.photo | relative_url }}" alt="Photo of {{ site.title | escape }}"{% if site.photo_width and site.photo_height %} width="{{ site.photo_width }}" height="{{ site.photo_height }}"{% endif %} />
+          <figcaption>{{ site.photo_description }}</figcaption>
+        </figure>
         {% endif %}
 
         <!-- <p>{{ site.description | default: site.github.project_tagline }}</p> -->
@@ -29,12 +32,14 @@
         {% endif %}
 
         {% if site.github.is_user_page %}
-        <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
+        <p class="view"><a href="{{ site.github.owner_url }}">GitHub</a></p>
         {% endif %}
 
-        <p class="view"><a href="{{ site.contact_information }}">Contact Me by Email</a></p>
+        <p class="view"><a href="{{ '/attachment/CV_Yuejia_Zhang.pdf' | relative_url }}">CV (PDF)</a>{% if site.data.cv_build.updated %} <small>Updated {{ site.data.cv_build.updated }}</small>{% endif %}</p>
 
-        <p class="view"><a href="{{ site.outside_research }}">Outside Research</a></p>
+        <p class="view"><a href="mailto:{{ site.data.cv.person.email | escape }}">Email</a></p>
+
+        <p class="view"><a href="{{ site.outside_research | relative_url }}">Outside Research</a></p>
 
         {% if site.show_downloads %}
         <ul class="downloads">
@@ -45,16 +50,16 @@
         {% endif %}
 
       </header>
-      <section{% if page.url == "/" %} class="home-section"{% endif %}>
+      <main id="main-content" tabindex="-1"{% if page.url == "/" %} class="home-section"{% endif %}>
 
       {% if page.url == "/" %}
       <div class="page-with-sidebar">
         <aside class="page-sidebar" aria-label="Section navigation">
           <p class="page-sidebar-title">On this page</p>
           <nav class="page-sidebar-nav">
-            <a href="#experience">Experience</a>
-            <a href="#research">Research Preprints, Publications and Software</a>
-            <a href="#talks">Research Talks</a>
+            <a href="#experience">Education &amp; Experience</a>
+            <a href="#research">Research</a>
+            <a href="#talks">Talks</a>
             <a href="#awards">Awards</a>
             <a href="#teaching">Teaching</a>
             <a href="#academic-service">Academic Service</a>
@@ -70,7 +75,7 @@
       {{ content }}
       {% endif %}
 
-      </section>
+      </main>
       <footer>
         {% if site.github.is_project_page %}
         <p>This project is maintained by <a href="{{ site.github.owner_url }}">{{ site.github.owner_name }}</a></p>
@@ -78,6 +83,5 @@
         <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
       </footer>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
   </body>
 </html>

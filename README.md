@@ -1,116 +1,109 @@
-# The Minimal theme
+# Yuejia Zhang's personal website
 
-[![.github/workflows/ci.yaml](https://github.com/pages-themes/minimal/actions/workflows/ci.yaml/badge.svg)](https://github.com/pages-themes/minimal/actions/workflows/ci.yaml) [![Gem Version](https://badge.fury.io/rb/jekyll-theme-minimal.svg)](https://badge.fury.io/rb/jekyll-theme-minimal)
+An academic homepage built with Jekyll and the [Minimal theme](https://github.com/pages-themes/minimal), hosted on GitHub Pages at [yuejiazhang.com](https://yuejiazhang.com).
 
-*Minimal is a Jekyll theme for GitHub Pages. You can [preview the theme to see what it looks like](http://pages-themes.github.io/minimal), or even [use it today](#usage).*
+## Editing content
 
-![Thumbnail of Minimal](thumbnail.png)
+- `index.md`: the handwritten research introduction.
+- `_data/cv.yml`: shared education, publications, talks, awards, teaching, service, and skills for the homepage and PDF.
+- `_includes/academic-cv.html`: homepage presentation of the shared records.
+- `cv/main.tex.j2`: the moderncv template for the PDF.
+- `cv/*.tex`: the CV's handwritten research profile, interests, and detailed research descriptions.
+- `other.md`: interests outside research.
+- `_config.yml`: name, contact details, photo, site description, and domain.
+- `attachment/`: slides, posters, and other downloadable documents.
+- `_layouts/default.html`: shared page layout and homepage section navigation.
+- `assets/css/style.scss`: custom styles and responsive layout.
 
-## Usage
+Keep the section IDs in `_includes/academic-cv.html` in sync with the navigation links in `_layouts/default.html`.
 
-To use the Minimal theme:
+## Building the CV
 
-1. Add the following to your site's `_config.yml`:
+The homepage and PDF read the same facts from `_data/cv.yml`. Keep this file as the source of truth;
+the older copy in `postdoc-applications/CV` is not automatically synchronized.
+The personal introduction and detailed CV prose can still be edited independently.
 
-    ```yml
-    remote_theme: pages-themes/minimal@v0.2.0
-    plugins:
-    - jekyll-remote-theme # add this line to the plugins list if you already have one
-    ```
+One-time prerequisites:
 
-2. Optionally, if you'd like to preview your site on your computer, add the following to your site's `Gemfile`:
+- Python 3.10 or newer, with the packages in `cv/requirements.txt`.
+- TeX Live with `latexmk`, XeLaTeX, `moderncv`, `enumitem`, `needspace`, and `fontspec`.
+- Fonts: Linux Libertine O, Linux Biolinum O, and Inconsolata.
 
-    ```ruby
-    gem "github-pages", group: :jekyll_plugins
-    ```
+Install the Python dependencies in a virtual environment if needed:
 
-## Customizing
-
-### Configuration variables
-
-Minimal will respect the following variables, if set in your site's `_config.yml`:
-
-```yml
-title: [The title of your site]
-description: [A short description of your site's purpose]
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r cv/requirements.txt
 ```
 
-Additionally, you may choose to set the following optional variables:
+After editing the shared data, run:
 
-```yml
-show_downloads: ["true" or "false" (unquoted) to indicate whether to provide a download URL]
-google_analytics: [Your Google Analytics tracking ID]
+```sh
+make cv
 ```
 
-### Stylesheet
+This compiles `attachment/CV_Yuejia_Zhang.pdf` and records its source fingerprint and update date
+in `_data/cv_build.yml`. The homepage reads the YAML directly when Jekyll builds, and links to the PDF.
+The source files are included in this repository; a checkout no longer needs the separate applications directory.
+The original CV's moderncv banking style, colors, fonts, and research descriptions are retained.
 
-If you'd like to add your own custom styles:
+For publications, use `status: preprint`, `accepted`, or `published`. The homepage groups them by status,
+and both outputs derive the publication wording from that status. Add a unique `id` and `cv_number`
+for each new paper; keep existing numbers stable. Research descriptions refer to the mCDFCI paper
+through a generated reference, rather than a separately maintained number.
 
-1. Create a file called `/assets/css/style.scss` in your site
-2. Add the following content to the top of the file, exactly as shown:
-    ```scss
-    ---
-    ---
+For awards, `homepage: true` selects those shown on the homepage; the CV includes all awards.
+For talks, `cv: true` selects a talk for the CV, and each event has separate `homepage` and `cv` visibility flags.
+Event dates use `YYYY-MM-DD` (or `YYYY-MM` when only the month is known); city and country are shared.
+An optional `short_name` provides the conference abbreviation used in the CV, while the homepage uses the full name.
+Skills have similar visibility flags and a `cv_order` for the PDF. An entry in `teaching` can reference an award's
+`id` through `award_id`, so the award name is maintained once.
 
-    @import "{{ site.theme }}";
-    ```
-3. Add any custom CSS (or Sass, including imports) you'd like immediately after the `@import` line
+Compilation failures leave the last successful public PDF unchanged. Temporary LaTeX files are ignored
+under `.cv-build/`; failed builds retain logs there. Builds with unchanged inputs skip compilation.
+To rebuild anyway, run `python3 script/build-cv.py --force`.
 
-*Note: If you'd like to change the theme's Sass variables, you must set new values before the `@import` line in your stylesheet.*
+Before publishing, check that the committed PDF matches the shared data:
 
-### Layouts
+```sh
+make check-cv
+make test
+```
 
-If you'd like to change the theme's HTML layout:
+Commit `_data/cv.yml`, the relevant templates, `attachment/CV_Yuejia_Zhang.pdf`, and `_data/cv_build.yml`
+together. GitHub Pages does not compile the LaTeX sources by itself; `make cv` produces the PDF locally.
 
-1. For some changes such as a custom `favicon`, you can add custom files in your local `_includes` folder. The files [provided with the theme](https://github.com/pages-themes/minimal/tree/master/_includes) provide a starting point and are included by the [original layout template](https://github.com/pages-themes/minimal/blob/master/_layouts/default.html).
-2. For more extensive changes, [copy the original template](https://github.com/pages-themes/minimal/blob/master/_layouts/default.html) from the theme's repository<br />(*Pro-tip: click "raw" to make copying easier*)
-3. Create a file called `/_layouts/default.html` in your site
-4. Paste the default layout content copied in the first step
-5. Customize the layout as you'd like
+## Previewing locally
 
-### Customizing Google Analytics code
+With Ruby and Bundler installed, run these commands from the repository root:
 
-Google has released several iterations to their Google Analytics code over the years since this theme was first created. If you would like to take advantage of the latest code, paste it into `_includes/head-custom-google-analytics.html` in your Jekyll site.
+```sh
+bundle install
+make serve
+```
 
-### Overriding GitHub-generated URLs
+Open the local URL printed by Jekyll (usually `http://localhost:4000`).
+Restart Jekyll after changing `_config.yml`.
 
-Templates often rely on URLs supplied by GitHub such as links to your repository or links to download your project. If you'd like to override one or more default URLs:
+To build without starting a server:
 
-1. Look at [the template source](https://github.com/pages-themes/minimal/blob/master/_layouts/default.html) to determine the name of the variable. It will be in the form of `{{ site.github.zip_url }}`.
-2. Specify the URL that you'd like the template to use in your site's `_config.yml`. For example, if the variable was `site.github.url`, you'd add the following:
-    ```yml
-    github:
-      zip_url: http://example.com/download.zip
-      another_url: another value
-    ```
-3. When your site is built, Jekyll will use the URL you specified, rather than the default one provided by GitHub.
+```sh
+make build
+```
 
-*Note: You must remove the `site.` prefix, and each variable name (after the `github.`) should be indent with two space below `github:`.*
+Both commands build the CV first, so the PDF matches the shared data used by Jekyll.
+The generated website is written to `_site/`, which is ignored by Git.
+Publishing is controlled by this repository's GitHub Pages settings; local edits do not update the live site.
 
-For more information, see [the Jekyll variables documentation](https://jekyllrb.com/docs/variables/).
+## Images
 
-## Roadmap
+The homepage loads `assets/img/photo-web.jpg`, a compressed 540 × 405 JPEG.
+The original photograph is retained as `assets/img/photo.jpg`.
+If replacing the displayed image, update `photo`, `photo_width`, and `photo_height` in `_config.yml` to match it.
+Use a web-sized copy rather than loading a full-resolution original.
 
-See the [open issues](https://github.com/pages-themes/minimal/issues) for a list of proposed features (and known issues).
+## Theme attribution
 
-## Project philosophy
-
-The Minimal theme is intended to make it quick and easy for GitHub Pages users to create their first (or 100th) website. The theme should meet the vast majority of users' needs out of the box, erring on the side of simplicity rather than flexibility, and provide users the opportunity to opt-in to additional complexity if they have specific needs or wish to further customize their experience (such as adding custom CSS or modifying the default layout). It should also look great, but that goes without saying.
-
-## Contributing
-
-Interested in contributing to Minimal? We'd love your help. Minimal is an open source project, built one contribution at a time by users like you. See [the CONTRIBUTING file](docs/CONTRIBUTING.md) for instructions on how to contribute.
-
-### Previewing the theme locally
-
-If you'd like to preview the theme locally (for example, in the process of proposing a change):
-
-1. Clone down the theme's repository (`git clone https://github.com/pages-themes/minimal`)
-2. `cd` into the theme's directory
-3. Run `script/bootstrap` to install the necessary dependencies
-4. Run `bundle exec jekyll serve` to start the preview server
-5. Visit [`localhost:4000`](http://localhost:4000) in your browser to preview the theme
-
-### Running tests
-
-The theme contains a minimal test suite, to ensure a site with the theme would build successfully. To run the tests, simply run `script/cibuild`. You'll need to run `script/bootstrap` once before the test script will work.
+The site uses the Minimal theme by [orderedlist](https://github.com/orderedlist) and the GitHub Pages theme maintainers.
+The original theme license is retained in `LICENSE`.
